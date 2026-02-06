@@ -1,0 +1,21 @@
+CREATE TABLE refunds (
+  refund_id INT PRIMARY KEY AUTO_INCREMENT,
+  transaction_id INT NOT NULL,
+  customer_id INT NOT NULL,
+  original_amount DECIMAL(10, 2) NOT NULL,
+  refund_amount DECIMAL(10, 2) NOT NULL,
+  refund_reason VARCHAR(100) NOT NULL,
+  refund_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  processed_date TIMESTAMP,
+  processing_method VARCHAR(20),
+  status VARCHAR(20) DEFAULT 'pending',
+  approver_id INT,
+  reference_number VARCHAR(50),
+  notes TEXT,
+  loyalty_points_reversed INT,
+  is_partial BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_customer_refunds FOREIGN KEY (customer_id) REFERENCES customers(customer_id),
+  CONSTRAINT fk_transaction_refunds FOREIGN KEY (transaction_id) REFERENCES transactions(transaction_id)
+);

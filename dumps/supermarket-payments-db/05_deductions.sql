@@ -1,0 +1,23 @@
+CREATE TABLE deductions (
+  deduction_id INT PRIMARY KEY AUTO_INCREMENT,
+  customer_id INT NOT NULL,
+  deduction_type VARCHAR(50) NOT NULL,
+  deduction_amount DECIMAL(10, 2) NOT NULL,
+  deduction_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  effective_date TIMESTAMP,
+  reason VARCHAR(100) NOT NULL,
+  reference_id INT,
+  status VARCHAR(20) DEFAULT 'applied',
+  approver_id INT,
+  reversal_date TIMESTAMP,
+  reversal_reason TEXT,
+  is_reversed BOOLEAN DEFAULT FALSE,
+  transaction_id INT,
+  dispute_id INT,
+  notes TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_customer_deductions FOREIGN KEY (customer_id) REFERENCES customers(customer_id),
+  CONSTRAINT fk_transaction_deductions FOREIGN KEY (transaction_id) REFERENCES transactions(transaction_id),
+  CONSTRAINT fk_dispute_deductions FOREIGN KEY (dispute_id) REFERENCES disputes(dispute_id)
+);

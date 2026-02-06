@@ -1,0 +1,21 @@
+CREATE TABLE customers (
+  customer_id INT PRIMARY KEY AUTO_INCREMENT,
+  first_name VARCHAR(50) NOT NULL,
+  last_name VARCHAR(50) NOT NULL,
+  email VARCHAR(100) UNIQUE NOT NULL,
+  phone_number VARCHAR(15),
+  date_of_birth DATE,
+  loyalty_member BOOLEAN DEFAULT FALSE,
+  loyalty_tier VARCHAR(20),
+  registration_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  last_visit_date TIMESTAMP,
+  total_spent DECIMAL(10, 2) DEFAULT 0.00,
+  country VARCHAR(50),
+  city VARCHAR(50),
+  postal_code VARCHAR(10),
+  address_line_1 VARCHAR(100),
+  address_line_2 VARCHAR(100),
+  is_active BOOLEAN DEFAULT TRUE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);

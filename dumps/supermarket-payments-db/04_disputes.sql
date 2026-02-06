@@ -1,0 +1,23 @@
+CREATE TABLE disputes (
+  dispute_id INT PRIMARY KEY AUTO_INCREMENT,
+  transaction_id INT NOT NULL,
+  customer_id INT NOT NULL,
+  dispute_type VARCHAR(50) NOT NULL,
+  dispute_amount DECIMAL(10, 2) NOT NULL,
+  dispute_reason TEXT NOT NULL,
+  filed_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  resolution_date TIMESTAMP,
+  status VARCHAR(20) DEFAULT 'open',
+  priority VARCHAR(10) DEFAULT 'normal',
+  investigation_notes TEXT,
+  merchant_response TEXT,
+  assigned_to INT,
+  evidence_count INT DEFAULT 0,
+  resolution_type VARCHAR(30),
+  final_amount DECIMAL(10, 2),
+  is_chargeback BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_customer_disputes FOREIGN KEY (customer_id) REFERENCES customers(customer_id),
+  CONSTRAINT fk_transaction_disputes FOREIGN KEY (transaction_id) REFERENCES transactions(transaction_id)
+);

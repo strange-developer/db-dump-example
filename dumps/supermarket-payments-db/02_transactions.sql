@@ -1,0 +1,23 @@
+CREATE TABLE transactions (
+  transaction_id INT PRIMARY KEY AUTO_INCREMENT,
+  customer_id INT NOT NULL,
+  transaction_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  transaction_type VARCHAR(20) NOT NULL,
+  amount DECIMAL(10, 2) NOT NULL,
+  currency VARCHAR(3) DEFAULT 'USD',
+  payment_method VARCHAR(30) NOT NULL,
+  store_id INT,
+  cashier_id INT,
+  receipt_number VARCHAR(50),
+  item_count INT,
+  tax_amount DECIMAL(10, 2),
+  discount_amount DECIMAL(10, 2) DEFAULT 0.00,
+  loyalty_points_earned INT,
+  status VARCHAR(20) DEFAULT 'completed',
+  notes TEXT,
+  device_id VARCHAR(50),
+  is_recurring BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_customer_transactions FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+);
